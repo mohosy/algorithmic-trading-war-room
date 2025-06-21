@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithmic Trading War Room</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <h1>Algorithmic Trading War Room</h1>
+      <p>Stress-test multiple quant strategies across synthetic market regimes and risk constraints.</p>
+
+      <label>
+        Candle Count
+        <input id="candles" type="range" min="180" max="1800" step="20" value="720" />
+        <span id="candlesValue" class="value"></span>
+      </label>
+
+      <label>
+        Trend Strength
+        <input id="trend" type="range" min="-0.12" max="0.25" step="0.01" value="0.07" />
+        <span id="trendValue" class="value"></span>
+      </label>
+
+      <label>
+        Volatility
+        <input id="vol" type="range" min="0.2" max="4" step="0.1" value="1.4" />
+        <span id="volValue" class="value"></span>
+      </label>
+
+      <label>
+        Transaction Fee (bps)
+        <input id="fee" type="range" min="0" max="35" step="1" value="6" />
+        <span id="feeValue" class="value"></span>
+      </label>
+
+      <div class="actions">
+        <button id="run">Run Backtest</button>
+        <button id="randomize">New Regime Seed</button>
+      </div>
+
+      <article id="metrics" class="card"></article>
+    </section>
+
+    <section class="dash">
+      <canvas id="priceChart"></canvas>
+      <canvas id="equityChart"></canvas>
+      <table id="resultTable"></table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
